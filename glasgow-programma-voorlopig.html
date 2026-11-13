@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glasgow · Voorlopig programma</title>
+<meta name="theme-color" content="#1b1d2a">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="images/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f5f1e8; --card:#fbf9f3; --ink:#1b1d2a; --muted:#5d5f6b; --rule:#d9d2c2; --red:#b3261e; --green:#2f5d50; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
+  .serif { font-family: 'Young Serif', Georgia, serif; font-weight: 400; }
+
+  header { padding-top: max(28px, env(safe-area-inset-top)); padding-bottom: 36px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; border-bottom: 2px solid var(--ink); }
+  .stempel { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--red); color: var(--red); padding: 5px 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-2deg); margin-bottom: 22px; }
+  h1 { margin: 0; font-size: clamp(56px, 10vw, 128px); line-height: .92; letter-spacing: -.02em; }
+  .datum { margin: 14px 0 0; font-size: clamp(18px, 2vw, 22px); }
+  .noot { margin: 0; max-width: 32ch; color: var(--muted); text-align: right; text-wrap: pretty; }
+  .noot a { display: inline-block; margin-top: 8px; font-weight: 600; }
+  @media (max-width: 720px) { header { grid-template-columns: 1fr; } .noot { text-align: left; } }
+
+  .matrix { display: grid; grid-template-columns: 112px repeat(3, minmax(0, 1fr)); column-gap: 20px; padding: 0 0 56px; }
+  .dag { display: contents; }
+  .dagkop { grid-row: 1; padding: 24px 0 18px; display: flex; align-items: baseline; gap: 12px; }
+  .dagkop b { font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 64px; line-height: .9; color: var(--red); }
+  .dagkop span { display: flex; flex-direction: column; font-weight: 600; font-size: 18px; line-height: 1.2; }
+  .dagkop small { font-weight: 400; font-size: 14px; color: var(--muted); }
+  .label { grid-column: 1; border-top: 1px solid var(--ink); padding: 16px 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+  .cel { border-top: 1px solid var(--ink); padding: 14px 0 22px; display: flex; flex-direction: column; gap: 10px; }
+  .cel .dl { display: none; }
+  .leeg { color: var(--muted); font-size: 15px; padding-top: 2px; }
+
+  .item { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .item.kaal { grid-template-columns: minmax(0, 1fr); padding-left: 14px; border-left: 2px solid var(--rule); }
+  .item img { width: 76px; height: 76px; object-fit: cover; display: block; background: var(--rule); }
+  .item h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; text-wrap: pretty; }
+  .item p { margin: 3px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; text-wrap: pretty; }
+  .item p.sub { color: var(--ink); }
+  .item .lk { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 5px; font-size: 13px; font-weight: 600; }
+  .item.alt { border-left-style: dashed; border-left-color: var(--green); }
+  .item.alt .tag, .item.nacht .tag { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
+  .item.alt .tag { color: var(--green); }
+  .item.nacht { background: var(--ink); color: var(--paper); padding: 12px 14px; border: 0; }
+  .item.nacht .tag { color: #f0a59f; }
+  .item.nacht h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 19px; }
+  .loop { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 10px; padding-left: 14px; }
+  .loop::after { content: ""; flex: 1; border-top: 1px dashed var(--muted); }
+  .item h3, .item p, .item .tag, .loop { filter: blur(5px); user-select: none; }
+  .item .ph { width: 76px; height: 76px; filter: blur(6px); background-image: radial-gradient(circle at 30% 30%, rgba(255,255,255,.5), transparent 60%); }
+  .item { overflow: hidden; }
+
+  @media (max-width: 960px) {
+    .matrix { display: block; }
+    .dag { display: block; margin-bottom: 24px; }
+    .label { display: none; }
+    .dagkop { border-bottom: 2px solid var(--ink); }
+    .cel { border-top: 0; padding: 14px 0 18px; }
+    .cel + .cel { border-top: 1px solid var(--rule); }
+    .cel .dl { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+    .cel.geen { display: none; }
+  }
+
+  footer { border-top: 2px solid var(--ink); padding-top: 20px; padding-bottom: max(40px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 0; max-width: 72ch; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f5f1e8"/><text x="50" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="52" fill="#b3261e">G</text></svg></template>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="stempel">Voorlopig programma</div>
+      <h1 class="serif">Glasgow</h1>
+      <p class="datum">Vrijdag 11 tot en met zondag 13 december 2026</p>
+    </div>
+    <p class="noot">Het programma blijft nog even een verrassing.<br><a href="glasgow.html">← Terug naar de uitnodiging</a></p>
+  </header>
+
+  <main class="matrix" id="matrix"></main>
+
+  <footer>
+    <p>Het volledige programma wordt later bekendgemaakt.</p>
+    <a href="glasgow-weer.html">Weer in Glasgow →</a>
+  </footer>
+</div>
+
+<script>
+  var DELEN = ['Ochtend', 'Middag', 'Avond', 'Nacht'];
+  var seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  function nep(n) { var w = [], t = 0; while (t < n) { var l = 2 + Math.floor(rnd() * 8), x = ''; for (var i = 0; i < l; i++) x += 'abcdefghiklmnoprstuvw'[Math.floor(rnd() * 21)]; w.push(x); t += l + 1; } var r = w.join(' '); return r.charAt(0).toUpperCase() + r.slice(1); }
+  function I(t, s, i, f, x) { var o = { titel: nep(t), sub: s ? nep(s) : '', info: i ? nep(i) : '', foto: !!f }; if (x) o[x] = true; return o; }
+  var programma = [
+    { num: '11', dag: 'Vrijdag', delen: [
+      [ I(42), I(36, 44) ],
+      [ I(16), I(46, 56, 32), I(17, 0, 40, 1), I(48, 0, 58, 1), I(22, 0, 40, 0, 'alt') ],
+      [ I(28, 24, 0, 1), { loop: true }, I(30, 0, 66, 1), I(28, 0, 0, 1) ],
+      [ I(26, 0, 0, 0, 'nacht') ]
+    ]},
+    { num: '12', dag: 'Zaterdag', delen: [
+      [ I(16), I(20), I(42, 0, 30, 1) ],
+      [ I(20, 0, 38, 1), I(20, 38, 42, 1), I(34) ],
+      [ I(44, 0, 34, 1), I(32, 0, 62, 1) ],
+      [ I(34, 0, 0, 0, 'nacht') ]
+    ]},
+    { num: '13', dag: 'Zondag', delen: [
+      [ I(16) ],
+      [ I(10), I(48, 40, 18, 1), I(42) ],
+      [], []
+    ]}
+  ];
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function item(it) {
+    if (it.loop) return '<div class="loop">' + nep(12) + '</div>';
+    var tekst = '<div>' +
+      ((it.alt || it.nacht) ? '<span class="tag">' + nep(12) + '</span>' : '') +
+      '<h3>' + esc(it.titel) + '</h3>' +
+      (it.sub ? '<p class="sub">' + esc(it.sub) + '</p>' : '') +
+      (it.info ? '<p>' + esc(it.info) + '</p>' : '') +
+      '</div>';
+    var cls = 'item' + (it.foto ? '' : ' kaal') + (it.alt ? ' alt' : '') + (it.nacht ? ' nacht' : '');
+    return '<div class="' + cls + '">' + (it.foto ? '<div class="ph" style="background:hsl(' + Math.floor(rnd() * 360) + ',22%,' + (45 + Math.floor(rnd() * 25)) + '%)"></div>' : '') + tekst + '</div>';
+  }
+  var html = DELEN.map(function (d, r) { return '<div class="label" style="grid-row:' + (r + 2) + '">' + d + '</div>'; }).join('');
+  html += programma.map(function (dag, k) {
+    var col = k + 2;
+    return '<section class="dag"><div class="dagkop" style="grid-column:' + col + '"><b>' + dag.num + '</b><span>' + dag.dag + '</span></div>' +
+      dag.delen.map(function (lijst, r) {
+        return '<div class="cel' + (lijst.length ? '' : ' geen') + '" style="grid-column:' + col + ';grid-row:' + (r + 2) + '"><span class="dl">' + DELEN[r] + '</span>' +
+          (lijst.length ? lijst.map(item).join('') : '<span class="leeg">—</span>') + '</div>';
+      }).join('') + '</section>';
+  }).join('');
+  document.getElementById('matrix').innerHTML = html;
+</script>
+</body>
+</html>
