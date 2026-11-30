@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glasgow · Programma v4</title>
+<meta name="theme-color" content="#14201c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glasgow">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="images/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f2ede3; --ink:#14201c; --muted:#59605c; --rule:#d3cab8; --accent:#c2410c; --deep:#1f3a33; --brak:#7a3e12; --fris:#1f5a4c; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  img { display: block; max-width: 100%; }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: .02em; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
+
+  .top { display: flex; justify-content: space-between; gap: 16px; padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: 18px; border-bottom: 1px solid var(--ink); text-transform: uppercase; }
+  .top a { text-decoration: none; }
+  .kop { padding: clamp(28px, 6vw, 72px) 0 0; }
+  .kop h1 { margin: 0; font-weight: 800; font-stretch: 75%; font-size: clamp(76px, 21vw, 300px); line-height: .78; letter-spacing: -.035em; }
+  .kop h1 span { color: var(--accent); }
+  .kop-onder { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: 24px 48px; padding: clamp(24px, 4vw, 44px) 0; align-items: end; }
+  .kop-onder p { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.35; max-width: 30ch; text-wrap: pretty; }
+  .dagen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .dagen a { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 4px 16px; text-decoration: none; border-right: 1px solid var(--rule); }
+  .dagen a:first-child { padding-left: 0; }
+  .dagen a:last-child { border-right: 0; }
+  .dagen b { font-weight: 700; font-size: clamp(30px, 4vw, 48px); line-height: 1; font-stretch: 80%; }
+  .dagen span { font-size: 15px; color: var(--muted); }
+  .dagen a:hover b { color: var(--accent); }
+  @media (max-width: 760px) { .kop-onder { grid-template-columns: 1fr; } }
+
+  .band { position: relative; height: clamp(220px, 42vw, 520px); background: var(--ink); overflow: hidden; }
+  .band img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+  .band .mono { position: absolute; left: 20px; bottom: 14px; color: #f2ede3; }
+
+  .weer { background: var(--deep); color: #eef0ea; }
+  .weer .wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px 40px; padding-top: 28px; padding-bottom: 28px; }
+  .weer h2 { margin: 0; font-size: 22px; font-weight: 700; font-stretch: 80%; }
+  .weer h2 + .mono { color: #b9c6bf; margin-top: 6px; display: block; }
+  .weer a { color: #eef0ea; }
+  .weer-rij { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wd { padding: 0 20px; border-left: 1px solid rgba(238,240,234,.25); display: flex; flex-direction: column; gap: 4px; }
+  .wd .mono { color: #b9c6bf; text-transform: uppercase; }
+  .wd strong { font-size: 44px; font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .wd span { font-size: 15px; }
+  .wd small { font-size: 14px; color: #c9d3cd; }
+  @media (max-width: 760px) { .weer .wrap { grid-template-columns: 1fr; } .weer-rij { grid-template-columns: 1fr; gap: 14px; } .wd { padding: 0 0 0 14px; } }
+
+  .tabs { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .tabs .wrap { display: flex; gap: 28px; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 12px; overflow-x: auto; }
+  .tabs a { text-decoration: none; text-transform: uppercase; white-space: nowrap; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .tabs a.actief { border-bottom-color: var(--accent); }
+  .tabs .nu-link { margin-left: auto; color: var(--accent); }
+
+  .dag { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 48px; padding: 56px 0 72px; border-bottom: 1px solid var(--ink); scroll-margin-top: 56px; }
+  .dag-kop { position: sticky; top: 76px; align-self: start; }
+  .dag-kop .num { font-size: clamp(120px, 16vw, 220px); font-weight: 800; font-stretch: 75%; line-height: .8; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .dag-kop h2 { margin: 14px 0 4px; font-size: 30px; font-weight: 700; font-stretch: 80%; line-height: 1.1; }
+  .dag-kop .mono { color: var(--muted); text-transform: uppercase; }
+  @media (max-width: 1100px) { .dag { grid-template-columns: 1fr; padding-top: 40px; } .dag-kop { position: static; display: flex; align-items: flex-end; gap: 18px; margin-bottom: 24px; } .dag-kop .num { font-size: 110px; } .dag-kop h2 { margin-top: 0; } }
+
+  .lijst { list-style: none; margin: 0; padding: 0; container-type: inline-size; }
+  .r { display: grid; grid-template-columns: 112px minmax(0, 1fr) 260px; gap: 8px 28px; padding: 22px 0; border-top: 1px solid var(--rule); position: relative; }
+  .r:first-child { border-top: 1px solid var(--ink); }
+  .r .t { padding-top: 5px; font-variant-numeric: tabular-nums; }
+  .r .t i { display: block; font-style: normal; color: var(--muted); }
+  .r h3 { margin: 0; font-size: clamp(21px, 2.2vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+  .r .sub { margin: 6px 0 0; font-weight: 500; }
+  .r .info { margin: 8px 0 0; color: var(--muted); font-size: 16px; max-width: 54ch; text-wrap: pretty; }
+  .r .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
+  .r .links a { text-transform: uppercase; }
+  .r figure { margin: 0; aspect-ratio: 4 / 3; background: var(--rule); overflow: hidden; }
+  .r figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .r figure a:hover img { transform: scale(1.04); }
+  .r.zonder { grid-template-columns: 112px minmax(0, 1fr); }
+  .r.alt { margin-left: 140px; grid-template-columns: minmax(0, 1fr) 260px; border-top-style: dashed; }
+  .r.alt .t { color: var(--accent); text-transform: uppercase; }
+  .r.alt.zonder { grid-template-columns: minmax(0, 1fr); }
+  .r.nacht h3 { font-weight: 800; font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em; }
+  .r.nu::before { content: "Nu"; position: absolute; left: -48px; top: 26px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; color: #fff; background: var(--accent); padding: 2px 6px; }
+  .r.nu h3 { color: var(--accent); }
+  .r.voorbij { opacity: .55; }
+  .r.samen .sub { color: var(--accent); }
+  .loop { display: flex; align-items: center; gap: 14px; padding: 10px 0 10px 140px; color: var(--muted); }
+  .loop::before, .loop::after { content: ""; flex: 1; border-top: 1px dashed var(--muted); }
+  .loop::before { flex: 0 0 24px; }
+
+  /* Wandelroute (kaart uit Google Maps) */
+  .route { margin: 16px 0 0; border: 1px solid var(--rule); background: #fff; max-width: 640px; }
+  .route a { display: block; text-decoration: none; }
+  .route img { width: 100%; height: auto; }
+  .route figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 8px 12px; border-top: 1px solid var(--rule); color: var(--muted); }
+  .route figcaption b { color: var(--ink); font-weight: 500; }
+  .r .route { aspect-ratio: auto; overflow: visible; }
+  .r .route img { height: auto; object-fit: initial; transition: none; }
+  .r .route a:hover img { transform: none; }
+
+  /* Zaterdag: twee sporen */
+  .intro { padding: 0 0 22px; }
+  .intro p { margin: 0; max-width: 60ch; font-size: 18px; text-wrap: pretty; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; }
+  .chip::before { content: ""; width: 12px; height: 12px; background: var(--c); }
+  .chip.brak { --c: var(--brak); color: var(--brak); }
+  .chip.fris { --c: var(--fris); color: var(--fris); }
+  .r.split { grid-template-columns: 112px minmax(0, 1fr); }
+  .sporen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+  .spoor { border-left: 4px solid var(--c); padding: 2px 0 2px 16px; min-width: 0; }
+  .spoor.brak { --c: var(--brak); }
+  .spoor.fris { --c: var(--fris); }
+  .spoor .lbl { display: block; color: var(--c); text-transform: uppercase; margin-bottom: 6px; }
+  .spoor h3 { font-size: clamp(19px, 2vw, 23px); }
+  .spoor .foto { margin: 14px 0 0; aspect-ratio: 16 / 9; max-width: 420px; }
+
+  @container (max-width: 760px) {
+    .r { grid-template-columns: 96px minmax(0, 1fr); }
+    .r figure { grid-column: 2; max-width: 420px; }
+    .r.alt { grid-template-columns: minmax(0, 1fr); }
+    .r.alt figure { grid-column: 1; }
+    .r.split { grid-template-columns: 96px minmax(0, 1fr); }
+    .sporen { grid-template-columns: minmax(0, 1fr); }
+    .spoor figure { grid-column: auto; }
+  }
+  @media (max-width: 680px) {
+    .r, .r.zonder, .r.split { grid-template-columns: minmax(0, 1fr); }
+    .r > figure { order: -1; aspect-ratio: 16 / 9; }
+    .r .t { padding-top: 0; color: var(--accent); }
+    .r .t i { display: inline; margin-left: 8px; }
+    .r.alt { margin-left: 24px; grid-template-columns: minmax(0, 1fr); }
+    .loop { padding-left: 0; }
+    .r.nu::before { left: auto; right: 0; top: 22px; }
+    .r figure { grid-column: 1; max-width: none; }
+  }
+
+  footer { padding-top: 40px; padding-bottom: max(48px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px 48px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 0; max-width: 70ch; }
+  footer nav { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  @media (max-width: 760px) { footer { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#14201c"/><text x="50" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="50" fill="#c2410c">G</text></svg></template>
+
+<div class="wrap">
+  <div class="top mono"><span>Weekend Glasgow</span><a href="glasgow.html">Uitnodiging</a><span id="countdown">11–13.12.2026</span></div>
+  <header class="kop">
+    <h1>Glasgow<span>.</span></h1>
+    <div class="kop-onder">
+      <p>Drie dagen Glasgow, van Schiphol tot de vlucht terug.</p>
+      <nav class="dagen">
+        <a href="#vrijdag"><b>Vr 11</b><span>Aankomst, Necropolis, The Buttery</span></a>
+        <a href="#zaterdag"><b>Za 12</b><span>Rivier of museum, whisky, The Anchor Line</span></a>
+        <a href="#zondag"><b>Zo 13</b><span>Uitchecken, Chaakoo, terugvlucht</span></a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<div class="band">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Glasgow_Skyline_at_night.jpg?width=2400" alt="De skyline van Glasgow bij nacht">
+  <span class="mono">Glasgow bij nacht · Wikimedia Commons</span>
+</div>
+
+<section class="weer" aria-live="polite">
+  <div class="wrap">
+    <div><h2>Weer in Glasgow</h2><span class="mono" id="weer-tijd">Wordt geladen</span><span class="mono" style="display:block;margin-top:10px"><a href="glasgow-weer.html">Uitgebreid weerbericht →</a></span></div>
+    <div class="weer-rij" id="weer-rij"></div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <div class="wrap mono">
+    <a href="#vrijdag" data-dag="vrijdag">Vrijdag 11</a>
+    <a href="#zaterdag" data-dag="zaterdag">Zaterdag 12</a>
+    <a href="#zondag" data-dag="zondag">Zondag 13</a>
+    <a href="#" class="nu-link" id="nu-link" hidden>Naar nu ↓</a>
+  </div>
+</nav>
+
+<main class="wrap" id="programma"></main>
+
+<footer class="wrap">
+  <p>Foto's: Wikimedia Commons, Geograph (Thomas Nugent, CC BY-SA 2.0), GlasgowWorld, deelnemers en de websites van de locaties. Routekaarten: Google Maps. Weergegevens: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); voor waarschuwingen zie de Met Office. Tijden zijn lokale tijd.</p>
+  <nav class="mono"><a href="glasgow.html">← Terug naar de uitnodiging</a><a href="glasgow-weer.html">Weerbericht</a><a href="#">Naar boven ↑</a></nav>
+</footer>
+
+<script>
+  var C = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+  function dir(van, naar) { return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + encodeURIComponent(van) + '&destination=' + encodeURIComponent(naar); }
+  var ROUTE_RIVIER = { img: 'images/glasgow/route-rivier.png', naam: 'Centrum → The Dockyard Social, langs de Clyde', duur: '46 min lopen', alt: 'Kaart van de wandelroute van het centrum langs de rivier de Clyde naar The Dockyard Social', link: dir('Motel One Glasgow, 78-82 Oswald St, Glasgow G1 4PL', 'The Dockyard Social, 95 Haugh Rd, Glasgow G3 8TX') };
+  var ROUTE_TERUG = { img: 'images/glasgow/route-kelvingrove.png', naam: 'Kelvingrove → centrum, via Sauchiehall Street', duur: '35 min · 1,5 mijl', alt: 'Kaart van de wandelroute van Kelvingrove Art Gallery and Museum naar het centrum van Glasgow', link: dir('Kelvingrove Art Gallery and Museum, Argyle St, Glasgow G3 8AG', 'Hope St, Glasgow') };
+  var MUSEUM = { titel: 'Museum Kelvingrove Art Gallery', adres: 'Argyle St, Glasgow G3 8AG', link: 'https://www.glasgowlife.org.uk/museums/venues/kelvingrove-art-gallery-and-museum', foto: 'images/glasgow/museum.jpg', info: 'Gratis toegankelijk. Rood zandstenen paleis uit 1901 met o.a. Dalí\'s Christus van Sint-Jan van het Kruis, Schotse kunst en een Spitfire aan het plafond.' };
+
+  var programma = [
+    { id: 'vrijdag', num: '11', dag: 'Vrijdag', datum: '2026-12-11', items: [
+      { tijd: '10.00', titel: 'Verzamelen achter douane op Schiphol', sub: 'Voor mensen die samen KLM vlucht van 12.10 uur hebben.', info: 'Door de tijdzone landen we om 12.45 lokale tijd.' },
+      { tijd: '12.45', titel: 'Aankomst Glasgow' },
+      { tijd: '13.10', titel: 'Bus GAE Service 500 van Terminal 1 naar centrum', sub: 'Gaat om de 10 minuten (halte Bothwell Street Hope Street).', info: 'Koffer in hotel Motel One droppen.' },
+      { tijd: 'Hotel', titel: 'Motel One Glasgow', adres: '78-82 Oswald St, Glasgow G1 4PL', link: 'https://www.motel-one.com/en/hotels/glasgow/', foto: 'images/glasgow/motelone.png', info: 'Naast Central Station, op loopafstand van alles in het centrum.' },
+      { tijd: '14.00', titel: 'Middagprogramma: wandelen naar Necropolis en terug, lunch-on-the-go', link: 'https://www.glasgownecropolis.org/', foto: C + 'Glasgow_Necropolis_with_Charles_Tennant_Monument.jpg?width=800', info: 'De Victoriaanse begraafplaats op de heuvel naast de kathedraal, met uitzicht over de stad.' },
+      { alt: 'Bij slecht weer', titel: 'Gallery of Modern Art bezoeken', adres: 'Royal Exchange Square, Glasgow G1 3AH', link: 'https://www.glasgowlife.org.uk/museums/venues/gallery-of-modern-art-goma', info: 'Gratis toegankelijk. Voor de deur staat het ruiterstandbeeld met de oranje verkeerskegel.' },
+      { tijd: '17.00', eind: '18.00', titel: 'Borrel in pub in het centrum', sub: 'Verzamelen late arrivals', foto: C + 'The_Viaduct_Tavern_bar_interior,_Newgate_St,_St_Paul%27s,_London_01.jpg?width=800' },
+      { loop: '30 min lopen' },
+      { tijd: '18.30', titel: 'Diner, Restaurant The Buttery', adres: '652 Argyle St, Glasgow G3 8UF', link: 'https://twofatladiesrestaurant.com/buttery', foto: 'https://s0.geograph.org.uk/geophotos/03/47/33/3473325_79228c85.jpg', info: 'Opgericht in 1870 en vermoedelijk het oudste restaurant van Glasgow. Victoriaans interieur met eikenhout, glas-in-lood en tartan; Schotse keuken met veel vis en wild.' },
+      { tijd: '21.00', titel: 'Optie: cocktailbar / bowlingbaan VEGA', foto: C + 'Interior_of_Czeczotka_Cocktail_Bar,_Krak%C3%B3w,_2019.jpg?width=800' },
+      { tijd: '22.00', titel: 'Smack my bitch up avond #1', nacht: true }
+    ]},
+    { id: 'zaterdag', num: '12', dag: 'Zaterdag', datum: '2026-12-12',
+      intro: 'Zaterdag kies je je eigen tempo. Om 12.00 uur (lunch) en 14.00 uur (distillery) is iedereen weer samen.',
+      items: [
+      { tijd: '9.00', eind: '10.00', titel: 'Ontbijt in hotel' },
+      { tijd: '11.00', split: [
+        { titel: 'Brakke ochtend, relaxed wandelen langs de rivier', info: 'Vanaf het hotel langs de Clyde naar het West End, eindpunt bij de lunch.', route: ROUTE_RIVIER },
+        { titel: MUSEUM.titel, adres: MUSEUM.adres, link: MUSEUM.link, foto: MUSEUM.foto, info: MUSEUM.info }
+      ]},
+      { tijd: '12.00', samen: true, titel: 'Lunchen in DockYard', sub: 'Iedereen samen', adres: '95 Haugh Rd, Glasgow G3 8TX', link: 'https://www.dockyardsocial.com/', foto: 'images/glasgow/dockyard.png', info: 'Overdekte streetfoodmarkt in een oude loods, vlak bij Kelvingrove.' },
+      { tijd: '14.00', samen: true, titel: 'Clydeside Distillery', sub: '9 pers geboekt, 10 min vooraf aanwezig', adres: '100 Stobcross Rd, Glasgow G3 8QQ', link: 'https://www.theclydeside.com/', foto: 'images/glasgow/distillery.jpg', info: 'Distilleerderij in het oude pomphuis van Queen\'s Dock aan de Clyde. Rondleiding met proeverij.' },
+      { tijd: '15.30', split: [
+        { titel: MUSEUM.titel, adres: MUSEUM.adres, link: MUSEUM.link, foto: MUSEUM.foto, info: MUSEUM.info },
+        { titel: 'Terugwandelen naar centrum', info: 'Vanaf Kelvingrove via Kelvingrove Park en Sauchiehall Street.', route: ROUTE_TERUG }
+      ]},
+      { tijd: '17.00', titel: 'Terugwandelen richting centrum', info: 'Vanaf Kelvingrove dezelfde route terug, uitkomend bij Hope Street.', route: ROUTE_TERUG },
+      { tijd: '18.00', titel: 'Aanrader van de organisatie: Pot Still cafe', adres: '154 Hope St, Glasgow G2 2TH', link: 'https://thepotstill.co.uk/', foto: 'images/glasgow/potstill.png', info: 'Klassieke whiskybar met honderden single malts achter de bar.' },
+      { tijd: '20.00', titel: 'Diner, Restaurant The Anchor Line', adres: '12-16 St Vincent Pl, Glasgow G1 2DH', link: 'https://www.theanchorline.co.uk/', foto: 'https://www.glasgowworld.com/jpim-static/image/2023/11/15/8/13/399975818_723222906507675_4502930374001238545_n.jpg.jpg?crop=3:2,smart&trim=&width=800&auto=webp&quality=75', info: 'Restaurant in de voormalige boekingskantoren van rederij Anchor Line, die passagiers van Glasgow naar New York bracht. Schotse vis en steaks, en een uitgebreide cocktailkaart.' },
+      { tijd: '22.00', titel: 'Karaoke, Smack my bitch up avond #2', nacht: true }
+    ]},
+    { id: 'zondag', num: '13', dag: 'Zondag', datum: '2026-12-13', items: [
+      { tijd: '9.00', eind: '10.00', titel: 'Ontbijt in hotel' },
+      { tijd: '12.00', titel: 'Uitchecken', info: 'Bagage kan meestal bij de receptie blijven tot vertrek.' },
+      { tijd: '13.00', titel: 'Marijn gaat Indiaas eten bij restaurant Chaakoo', sub: 'Eventueel (natte) lunch voor langblijvers', adres: '79 St Vincent St, Glasgow G2 5TF', link: 'https://www.chaakoo.co.uk/', foto: 'images/glasgow/chaakoo.jpg', info: 'Bombay-café in de stijl van de oude Irani-cafés, met curry\'s, grillgerechten en kleine Bombay-gerechten om te delen.' },
+      { tijd: '14.30', eind: '16.30', titel: 'Bus 500 richting Airport en vluchten terug', info: 'Reken op 20–30 minuten met de bus naar het vliegveld.' }
+    ]}
+  ];
+
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function linksHtml(it) {
+    var l = [];
+    if (it.adres) l.push('<a class="mono" href="https://maps.google.com/?q=' + encodeURIComponent(it.adres) + '" target="_blank" rel="noopener">' + esc(it.adres) + ' ↗</a>');
+    if (it.link) l.push('<a class="mono" href="' + esc(it.link) + '" target="_blank" rel="noopener">Website ↗</a>');
+    return l.length ? '<div class="links">' + l.join('') + '</div>' : '';
+  }
+  function routeHtml(r) {
+    return '<figure class="route"><a href="' + esc(r.link) + '" target="_blank" rel="noopener"><img src="' + esc(r.img) + '" alt="' + esc(r.alt) + '" loading="lazy"></a>' +
+      '<figcaption class="mono"><b>' + esc(r.naam) + '</b><span>' + esc(r.duur) + ' · <a href="' + esc(r.link) + '" target="_blank" rel="noopener">Route openen ↗</a></span></figcaption></figure>';
+  }
+  function tekst(it) {
+    return '<h3>' + esc(it.titel) + '</h3>' + (it.sub ? '<p class="sub">' + esc(it.sub) + '</p>' : '') +
+      (it.info ? '<p class="info">' + esc(it.info) + '</p>' : '') + linksHtml(it) + (it.route ? routeHtml(it.route) : '');
+  }
+  function fotoHtml(it, extra) {
+    var img = '<img src="' + esc(it.foto) + '" alt="' + esc(it.titel) + '" loading="lazy">';
+    return '<figure' + (extra ? ' class="' + extra + '"' : '') + '>' + (it.link ? '<a href="' + esc(it.link) + '" target="_blank" rel="noopener" tabindex="-1">' + img + '</a>' : img) + '</figure>';
+  }
+  var SPOOR = [['brak', 'Brakke mensen'], ['fris', 'Frisse mensen']];
+  function rij(it, d, n) {
+    var id = d.id + '-' + n;
+    if (it.loop) return '<li class="loop mono">' + esc(it.loop) + '</li>';
+    var t = '<div class="t mono">' + esc(it.tijd) + (it.eind ? '<i>tot ' + esc(it.eind) + '</i>' : '') + '</div>';
+    if (it.split) {
+      return '<li class="r split" id="' + id + '">' + t + '<div class="sporen">' + it.split.map(function (s, k) {
+        return '<div class="spoor ' + SPOOR[k][0] + '"><span class="lbl mono">' + SPOOR[k][1] + '</span>' + tekst(s) + (s.foto ? fotoHtml(s, 'foto') : '') + '</div>';
+      }).join('') + '</div></li>';
+    }
+    if (it.alt) {
+      return '<li class="r alt' + (it.foto ? '' : ' zonder') + '" id="' + id + '"><div><div class="t mono" style="margin-bottom:6px">' + esc(it.alt) + '</div>' + tekst(it) + '</div>' + (it.foto ? fotoHtml(it) : '') + '</li>';
+    }
+    var cls = 'r' + (it.foto ? '' : ' zonder') + (it.nacht ? ' nacht' : '') + (it.samen ? ' samen' : '');
+    return '<li class="' + cls + '" id="' + id + '">' + t + '<div>' + tekst(it) + '</div>' + (it.foto ? fotoHtml(it) : '') + '</li>';
+  }
+  document.getElementById('programma').innerHTML = programma.map(function (d) {
+    var intro = d.intro ? '<li class="intro"><p>' + esc(d.intro) + '</p><div class="legenda mono"><span class="chip brak">Brakke mensen</span><span class="chip fris">Frisse mensen</span></div></li>' : '';
+    return '<section class="dag" id="' + d.id + '"><div class="dag-kop"><div class="num">' + d.num + '</div><div><h2>' + d.dag + '</h2><div class="mono">December 2026</div></div></div>' +
+      '<ol class="lijst">' + intro + d.items.map(function (it, n) { return rij(it, d, n); }).join('') + '</ol></section>';
+  }).join('');
+
+  // Live "nu" tijdens de reis (lokale tijd Glasgow)
+  function glasgowNu() {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    return o.year + '-' + o.month + '-' + o.day + 'T' + o.hour + ':' + o.minute;
+  }
+  function sleutel(datum, t) { var m = /^(\d{1,2})[.:](\d{2})$/.exec(t || ''); return m ? datum + 'T' + ('0' + m[1]).slice(-2) + ':' + m[2] : null; }
+  function markeer() {
+    var nu = glasgowNu(), alle = [];
+    programma.forEach(function (d) { d.items.forEach(function (it, n) { var k = sleutel(d.datum, it.tijd); if (k) alle.push({ k: k, el: document.getElementById(d.id + '-' + n) }); }); });
+    alle.forEach(function (a) { a.el.classList.remove('nu', 'voorbij'); });
+    var link = document.getElementById('nu-link');
+    if (nu < alle[0].k || nu > '2026-12-13T18:00') { link.hidden = true; return; }
+    var cur = null;
+    for (var i = 0; i < alle.length; i++) { if (alle[i].k <= nu) cur = i; }
+    if (cur === null) { link.hidden = true; return; }
+    for (i = 0; i < cur; i++) alle[i].el.classList.add('voorbij');
+    alle[cur].el.classList.add('nu');
+    link.hidden = false; link.href = '#' + alle[cur].el.id;
+  }
+  markeer(); setInterval(markeer, 60000);
+
+  var tabs = document.querySelectorAll('#tabs a[data-dag]');
+  function actief() {
+    var y = window.scrollY + 120, huidig = 'vrijdag';
+    programma.forEach(function (d) { if (document.getElementById(d.id).offsetTop <= y) huidig = d.id; });
+    tabs.forEach(function (a) { a.classList.toggle('actief', a.dataset.dag === huidig); });
+  }
+  window.addEventListener('scroll', actief, { passive: true }); actief();
+
+  var days = Math.ceil((new Date(2026, 11, 11) - new Date()) / 86400000);
+  if (days > 0) document.getElementById('countdown').textContent = 'Nog ' + days + ' dagen';
+
+  var WMO = {0:'Onbewolkt',1:'Overwegend helder',2:'Half bewolkt',3:'Bewolkt',45:'Mist',48:'Rijpmist',51:'Lichte motregen',53:'Matige motregen',55:'Dichte motregen',56:'Lichte ijzelmotregen',57:'Dichte ijzelmotregen',61:'Lichte regen',63:'Matige regen',65:'Zware regen',66:'Lichte ijsregen',67:'Zware ijsregen',71:'Lichte sneeuw',73:'Matige sneeuw',75:'Zware sneeuw',77:'Sneeuwkorrels',80:'Lichte regenbuien',81:'Matige regenbuien',82:'Zware regenbuien',85:'Lichte sneeuwbuien',86:'Zware sneeuwbuien',95:'Onweer',96:'Onweer met lichte hagel',99:'Onweer met zware hagel'};
+  var KOMPAS = ['N','NNO','NO','ONO','O','OZO','ZO','ZZO','Z','ZZW','ZW','WZW','W','WNW','NW','NNW'];
+  var DAGEN = ['zo','ma','di','wo','do','vr','za'];
+  function nv(v) { return v === null || v === undefined || isNaN(v); }
+  function r0(v) { return nv(v) ? '–' : Math.round(v); }
+  function kompas(g) { return nv(g) ? '' : KOMPAS[Math.round((g % 360) / 22.5) % 16]; }
+  function dl(s) { var p = s.split('-'); return DAGEN[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()] + ' ' + (+p[2]) + '/' + (+p[1]); }
+  function laadWeer() {
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=55.8642&longitude=-4.2518&timezone=Europe%2FLondon&forecast_days=3&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (w) {
+        var c = w.current, d = w.daily;
+        var h = '<div class="wd"><span class="mono">Nu · ' + dl(c.time.slice(0, 10)) + '</span><strong>' + r0(c.temperature_2m) + '°</strong><span>' + (WMO[c.weather_code] || '') + '</span><small>Voelt als ' + r0(c.apparent_temperature) + '° · ' + kompas(c.wind_direction_10m) + ' ' + r0(c.wind_speed_10m) + ' km/u</small></div>';
+        for (var i = 1; i <= 2; i++) h += '<div class="wd"><span class="mono">' + (i === 1 ? 'Morgen' : 'Overmorgen') + ' · ' + dl(d.time[i]) + '</span><strong>' + r0(d.temperature_2m_max[i]) + '° <span style="font-size:22px;opacity:.7">' + r0(d.temperature_2m_min[i]) + '°</span></strong><span>' + (WMO[d.weather_code[i]] || '') + '</span><small>' + r0(d.precipitation_probability_max[i]) + '% kans op neerslag · ' + kompas(d.wind_direction_10m_dominant[i]) + ' ' + r0(d.wind_speed_10m_max[i]) + ' km/u</small></div>';
+        document.getElementById('weer-rij').innerHTML = h;
+        document.getElementById('weer-tijd').textContent = 'Gemeten ' + c.time.slice(11, 16) + ' lokale tijd';
+      }).catch(function () {
+        document.getElementById('weer-tijd').textContent = 'Niet beschikbaar';
+        document.getElementById('weer-rij').innerHTML = '<p style="margin:0">Het weer kon niet worden geladen. Herlaad de pagina.</p>';
+      });
+  }
+  laadWeer(); setInterval(laadWeer, 15 * 60 * 1000);
+</script>
+</body>
+</html>
